@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/lake-house-night-1600.webp" imagesrcset="img/lake-house-night-960.webp 960w, img/lake-house-night-1600.webp 1600w, img/lake-house-night-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/img/lake-house-night-1600.webp" imagesrcset="/img/lake-house-night-960.webp 960w, /img/lake-house-night-1600.webp 1600w, /img/lake-house-night-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -54,9 +54,9 @@
    {"@type": "Question", "name": "Is there a Starlink promo code I can type at checkout?",
     "acceptedAnswer": {"@type": "Answer", "text": "No. Starlink's checkout has no box for a code. The $150 comes from a referral link like mine. Open it, check that Starlink shows the $150 message, and order in that same tab."}},
    {"@type": "Question", "name": "When does the Starlink referral $150 show up?",
-    "acceptedAnswer": {"@type": "Answer", "text": "Not at checkout. You pay the first month as normal. Starlink's referral terms say the $150 goes on your second monthly invoice; its help page says after two months of service."}},
+    "acceptedAnswer": {"@type": "Answer", "text": "Not at checkout. You pay the first month as normal. Starlink's referral terms say the $150 goes on your second monthly invoice; its help page says after two months of service. How to check for it."}},
    {"@type": "Question", "name": "Can I take the $150 as cash instead of credit?",
-    "acceptedAnswer": {"@type": "Answer", "text": "In the US, yes. It's service credit by default. For cash, go to Referrals, then Reward Method, on starlink.com in a web browser, choose Cash and finish the Stripe setup before the reward pays out."}},
+    "acceptedAnswer": {"@type": "Answer", "text": "In the US, yes. It's service credit by default, and each person picks separately. For cash, sign in at starlink.com in a web browser, go to Referrals, then Reward Method, choose Cash and finish the Stripe setup. Do it early: Starlink says the choice can't be changed for a referral that's already been made."}},
    {"@type": "Question", "name": "Who can't get the Starlink referral credit?",
     "acceptedAnswer": {"@type": "Answer", "text": "Existing and returning Starlink customers, kits bought from a store or reseller, and Priority, Business and Enterprise plans. Residential and Roam plans ordered on starlink.com through a referral link qualify."}},
    {"@type": "Question", "name": "Does one referral link pay more than another?",
@@ -65,162 +65,7 @@
  ]
 }
 </script>
-<style>
-:root{
-  --void:#07090B; --panel:#0E1216; --panel-2:#141A1F; --line:rgba(242,244,245,.10); --line-2:rgba(242,244,245,.18);
-  --text:#F2F4F5; --dim:#9AA4AB; --dim-2:#78828A;
-  --signal:#FFA62B; --signal-2:#FFBA55; --signal-ink:#140B00;
-  --ok:#5FD08A; --no:#FF7A66;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:20px;background:var(--void)}
-body{margin:0;background:var(--void);color:var(--text);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-::selection{background:var(--signal);color:var(--signal-ink)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line-2)}
-a:hover{text-decoration-color:currentColor}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
-h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
-h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1.05}
-h3{font-size:19px;letter-spacing:-.015em;line-height:1.3}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-.mono{font-family:var(--mono);font-feature-settings:"tnum" 1}
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--signal);color:var(--signal-ink);padding:8px 12px;border-radius:8px}
-
-.deadline{background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
-.deadline .wrap{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;min-height:40px;padding-block:6px;text-align:center}
-.deadline b{color:var(--text);font-weight:500}
-.deadline .clock{color:var(--signal);font-size:13.5px}
-.deadline .dot{width:6px;height:6px;border-radius:50%;background:var(--signal)}
-
-.top{position:absolute;left:0;right:0;top:40px;z-index:6}
-.top-in{display:flex;align-items:center;gap:30px;height:72px}
-.brand{font-weight:600;font-size:19px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
-.brand span{color:var(--dim)}
-.nav{display:flex;gap:28px;font-size:15px;color:#D7DCDF}
-.nav a{text-decoration:none}
-.nav a:hover{color:var(--text)}
-.get{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--void);font-weight:500;font-size:14.5px;text-decoration:none;transition:background-color .15s var(--ease)}
-.get:hover{background:#fff}
-.menu-btn{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--text);cursor:pointer;border-radius:8px}
-.menu-btn svg{display:block;margin:auto}
-.menu{display:none}
-@media (max-width:860px){
-  .nav{display:none}.menu-btn{display:block}.top-in{gap:12px;height:60px}
-  .top{top:0;position:relative;background:var(--void);border-bottom:1px solid var(--line)}
-  .menu{display:block;position:absolute;left:0;right:0;top:60px;z-index:7;background:var(--panel);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .22s var(--ease),visibility 0s linear .22s}
-  .menu.open{opacity:1;visibility:visible;transition:opacity .22s var(--ease),visibility 0s}
-  .menu a{display:block;padding:15px 24px;text-decoration:none;border-top:1px solid var(--line)}
-}
-
-.hero{position:relative;min-height:clamp(600px,calc(100svh - 40px),900px);display:flex;align-items:center;isolation:isolate;overflow:hidden}
-.hero .pic{position:absolute;top:0;bottom:0;right:0;left:38%;z-index:-2}
-.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:100% 0;display:block}
-.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--void) 0%,rgba(7,9,11,.6) 14%,rgba(7,9,11,0) 34%),linear-gradient(0deg,var(--void) 0%,rgba(7,9,11,0) 22%),linear-gradient(180deg,rgba(7,9,11,.5) 0%,rgba(7,9,11,0) 18%)}
-.sats{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.train{animation:orbit 11s linear infinite}
-@keyframes orbit{0%{transform:translate(var(--sx),var(--sy));opacity:0}12%{opacity:1}86%{opacity:1}100%{transform:translate(var(--ex),var(--ey));opacity:0}}
-.hero-copy{width:min(1200px,100% - 48px);margin-inline:auto;padding-block:112px 56px}
-.hero-copy>div{max-width:min(540px,38vw)}
-.hero h1{font-size:clamp(40px,min(4.6vw,8.2svh),68px);letter-spacing:-.045em;line-height:.98;font-weight:500}
-.hero .sub{margin:18px 0 0;font-size:18px;color:#C9D0D4;max-width:30em}
-.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;max-width:400px}
-.timer div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 0 7px;text-align:center}
-.timer b{display:block;font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--signal);font-feature-settings:"tnum" 1;line-height:1.2}
-.timer span{display:block;font-size:12px;color:var(--dim)}
-.ends{margin:10px 0 0;font-size:14px;color:var(--dim)}
-.ends b{color:var(--text);font-weight:500}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;background:var(--signal);color:var(--signal-ink);font-weight:600;font-size:17px;text-decoration:none;transition:background-color .15s var(--ease)}
-.btn:hover{background:var(--signal-2)}
-.reflink{font-family:var(--mono);font-size:13px;color:var(--dim);word-break:break-all}
-.reflink a{color:#D7DCDF}
-.note{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--dim);max-width:34em}
-.note strong{color:var(--text);font-weight:500}
-@media (max-width:860px){
-  .hero{display:block;min-height:0}
-  .hero .pic{position:relative;left:auto;right:auto;aspect-ratio:4/3}
-  .hero .pic img{object-position:82% 0}
-  .hero .pic::after{background:linear-gradient(0deg,var(--void) 0%,rgba(7,9,11,0) 30%)}
-  .sats{bottom:auto;height:auto;aspect-ratio:4/3}
-  .hero-copy{padding:8px 0 40px}.hero-copy>div{max-width:none}
-}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
-
-.s{padding-block:112px 0}
-.lead{margin:14px 0 0;font-size:18px;color:var(--dim);max-width:36em}
-@media (max-width:640px){.s{padding-top:80px}}
-
-.track{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
-.track::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line-2)}
-.track li{position:relative;padding:34px 28px 0 0}
-.track li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--void);border:1px solid var(--text)}
-.track li:last-child::before{background:var(--signal);border-color:var(--signal)}
-.track .when{font-family:var(--mono);font-size:13px;color:var(--dim)}
-.track h3{margin-top:6px}
-.track p{margin:8px 0 0;color:var(--dim);font-size:16px}
-@media (max-width:900px){.track{grid-template-columns:minmax(0,1fr);gap:28px}.track::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}.track li{padding:0 0 0 40px}}
-
-.confirm{margin-top:56px;display:flex;gap:16px;align-items:flex-start;max-width:42em;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.confirm .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(95,208,138,.14);color:var(--ok)}
-.confirm b{display:block;font-weight:500;font-size:17px}
-.confirm span{display:block;margin-top:4px;font-size:14.5px;color:var(--dim)}
-
-.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.me p{margin:18px 0 0;color:#C9D0D4;max-width:34em}
-.spec{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.spec div{padding:20px 22px;border-bottom:1px solid var(--line)}
-.spec div:nth-child(odd){border-right:1px solid var(--line)}
-.spec div:nth-last-child(-n+2){border-bottom:0}
-.spec dt{font-size:13.5px;color:var(--dim)}
-.spec dd{margin:6px 0 0;font-family:var(--mono);font-size:21px;letter-spacing:-.02em}
-@media (max-width:900px){.me{grid-template-columns:minmax(0,1fr);gap:32px}}
-
-.rows{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2);max-width:48em}
-.rows li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
-.rows .y{color:var(--ok);font-family:var(--mono);font-size:14px}
-.rows .no{color:var(--no);font-family:var(--mono);font-size:14px}
-.rows strong{display:block;font-weight:500}
-.rows span span{color:var(--dim)}
-
-.tbl{width:100%;max-width:44em;border-collapse:collapse;margin-top:28px}
-.tbl th{text-align:left;font-weight:400;font-size:14px;color:var(--dim);padding:0 16px 12px 0;border-bottom:1px solid var(--line-2)}
-.tbl td{padding:15px 16px 15px 0;border-bottom:1px solid var(--line)}
-.tbl .r{text-align:right;font-family:var(--mono);font-feature-settings:"tnum" 1}
-.small{font-size:14px;color:var(--dim-2);margin:12px 0 0}
-
-.faq{max-width:48em;margin-top:36px;border-top:1px solid var(--line-2)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-weight:500;font-size:18px;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:10px;top:28px;width:8px;height:8px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);transition:transform .2s var(--ease)}
-.faq details[open] summary::after{transform:rotate(-135deg)}
-.faq p{margin:0 0 22px;color:var(--dim)}
-
-.alist{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.alist li{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
-.alist .when{font-family:var(--mono);font-size:13px;color:var(--dim)}
-.alist h3{margin-top:10px}
-.alist p{margin:10px 0 0;color:var(--dim);font-size:16px}
-@media (max-width:900px){.alist{grid-template-columns:minmax(0,1fr)}}
-
-.final{margin-top:120px;border-top:1px solid var(--line);background:var(--panel)}
-.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center;padding-block:80px}
-.final p{margin:14px 0 0;color:var(--dim);max-width:32em}
-.final .card{background:var(--void)}
-.final .btn{display:flex;width:100%;margin-top:20px}
-.final .reflink{display:block;text-align:center;margin-top:12px}
-.final .timer{margin-top:0;max-width:none}
-@media (max-width:900px){.final .wrap{grid-template-columns:minmax(0,1fr);padding-block:64px}}
-
-footer{color:var(--dim-2);font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
-
-.expired .timer,.expired .ends,.expired .deadline{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-</style>
+<link rel="stylesheet" href="/css/site.css?v=20261223d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -237,27 +82,27 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
   <div class="wrap top-in">
     <a class="brand" href="/">sat-refer<span>.com</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#who">Who qualifies</a>
-      <a href="#faq">Questions</a>
-      <a href="#articles">Articles</a>
+      <a href="/#how">How it works</a>
+      <a href="/#who">Who qualifies</a>
+      <a href="/#faq">Questions</a>
+      <a href="/#articles">Articles</a>
     </nav>
-    <a class="get" href="https://starlink.com?referral=RC-586189-74623-26" data-where="header">Get $150</a>
+    <a class="get" href="https://starlink.com?referral=RC-586189-74623-26" rel="sponsored" data-where="header">Get $150</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h16M3 14h16"/></svg>
     </button>
   </div>
   <nav class="menu" id="menu" aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#who">Who qualifies</a>
-    <a href="#faq">Questions</a>
-    <a href="#articles">Articles</a>
+    <a href="/#how">How it works</a>
+    <a href="/#who">Who qualifies</a>
+    <a href="/#faq">Questions</a>
+    <a href="/#articles">Articles</a>
   </nav>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="h1">
-  <div class="pic"><img src="img/lake-house-night-1600.webp" srcset="img/lake-house-night-960.webp 960w, img/lake-house-night-1600.webp 1600w, img/lake-house-night-2400.webp 2400w" sizes="(max-width:860px) 100vw, 62vw" width="2400" height="1371" alt="White house with a lit oval attic window and a flat satellite dish on the roof, under the Milky Way beside a calm lake at night" fetchpriority="high"></div>
+  <div class="pic"><img src="/img/lake-house-night-1600.webp" srcset="/img/lake-house-night-960.webp 960w, /img/lake-house-night-1600.webp 1600w, /img/lake-house-night-2400.webp 2400w" sizes="(max-width:860px) 100vw, 62vw" width="2400" height="1371" alt="White house with a lit oval attic window and a flat satellite dish on the roof, under the Milky Way beside a calm lake at night" fetchpriority="high"></div>
   <svg class="sats" aria-hidden="true" focusable="false"><g class="train"></g></svg>
   <div class="hero-copy">
     <div>
@@ -268,7 +113,7 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
       </div>
       <p class="ends">$150 until <b>Dec 26</b>. Then Starlink pays $100.</p>
       <div class="cta-row">
-        <a class="btn" href="https://starlink.com?referral=RC-586189-74623-26" data-where="hero">Open my referral link</a>
+        <a class="btn" href="https://starlink.com?referral=RC-586189-74623-26" rel="sponsored" data-where="hero">Open my referral link</a>
       </div>
       <p class="note"><strong>The $150 won't show at checkout.</strong> It arrives as credit on a later bill. Finish your order in the same tab you open the link in.</p>
     </div>
@@ -278,7 +123,7 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
 <section class="s" id="how" aria-labelledby="howh">
   <div class="wrap">
     <h2 id="howh">How the $150 works</h2>
-    <p class="lead">A Starlink referral is a link, not a promo code. My link carries my referral number, and Starlink reads it when you order.</p>
+    <p class="lead">A Starlink referral is a link, not a promo code. My link carries my referral number, and Starlink reads it when you order. Here's <a href="/starlink-referral-program">how the whole referral program works</a>.</p>
     <ol class="track">
       <li><span class="when">Today</span><h3>Open the link</h3><p>Starlink's page opens with a message confirming you'll each get $150.</p></li>
       <li><span class="when">Today</span><h3>Order in that tab</h3><p>The referral lives in that tab. Close it and come back later, and you may lose it.</p></li>
@@ -332,9 +177,9 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
   <div class="wrap">
     <h2 id="faqh">Questions people ask</h2>
     <div class="faq">
-      <details open><summary>Is there a Starlink promo code I can type at checkout?</summary><p>No. Starlink's checkout has no box for a code. The $150 comes from a referral link, like <a href="https://starlink.com?referral=RC-586189-74623-26" data-where="faq">mine</a>. Open it, check that Starlink shows the $150 message, and order in that same tab.</p></details>
-      <details><summary>When does the Starlink referral $150 show up?</summary><p>Not at checkout. You pay the first month as normal. Starlink's referral terms say the $150 goes on your second monthly invoice; its help page says after two months of service.</p></details>
-      <details><summary>Can I take the $150 as cash instead of credit?</summary><p>In the US, yes. It's service credit by default. For cash, go to Referrals, then Reward Method, on starlink.com in a web browser, choose Cash and finish the Stripe setup before the reward pays out.</p></details>
+      <details open><summary>Is there a Starlink promo code I can type at checkout?</summary><p>No. Starlink's checkout has no box for a code. The $150 comes from a referral link, like <a href="https://starlink.com?referral=RC-586189-74623-26" rel="sponsored" data-where="faq">mine</a>. Open it, check that Starlink shows the $150 message, and order in that same tab.</p></details>
+      <details><summary>When does the Starlink referral $150 show up?</summary><p>Not at checkout. You pay the first month as normal. Starlink's referral terms say the $150 goes on your second monthly invoice; its help page says after two months of service. <a href="/starlink-referral-credit-when">How to check for it</a>.</p></details>
+      <details><summary>Can I take the $150 as cash instead of credit?</summary><p>In the US, yes. It's service credit by default, and each person picks separately. For cash, sign in at starlink.com in a web browser, go to Referrals, then Reward Method, choose Cash and finish the Stripe setup. Do it early: Starlink says the choice can't be changed for a referral that's already been made.</p></details>
       <details><summary>Who can't get the Starlink referral credit?</summary><p>Existing and returning Starlink customers, kits bought from a store or reseller, and Priority, Business and Enterprise plans. Residential and Roam plans ordered on starlink.com through a referral link qualify.</p></details>
       <details><summary>Does one referral link pay more than another?</summary><p>No. Every customer's link pays the same $150 in the US, and you pay the same price with any link or none. What matters is that you use a link, because Starlink only pays the credit on orders that came through one.</p></details>
     </div>
@@ -346,8 +191,10 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
     <h2 id="arth">Articles</h2>
     <p class="lead">Short, checked answers to the questions that come up before and after ordering.</p>
     <ul class="alist">
-      <li><span class="when">Coming soon</span><h3>Ordering Starlink on your phone with a referral link</h3><p>How to keep the $150 when you order from a phone: which browser, which tab, and what to check before you pay.</p></li>
-      <li><span class="when">Coming soon</span><h3>Starlink Mini with a referral link: does the $150 apply?</h3><p>Which Mini plans count, and why a Mini bought in a store doesn't.</p></li>
+      <!-- articles:start -->
+      <li><span class="when live">December 23, 2026</span><h3><a href="/starlink-referral-program">Starlink referral program: how it works in 2026</a></h3><p>Who gets paid, which plans count, and the rules that cost people the reward.</p></li>
+      <li><span class="when live">December 23, 2026</span><h3><a href="/starlink-referral-credit-when">When does the Starlink referral credit show up?</a></h3><p>The month it lands, how to see it before the bill arrives, and what to check if it's missing.</p></li>
+      <!-- articles:end -->
       <li><span class="when">Coming soon</span><h3>Referral credit or cash: which to pick</h3><p>What each is worth, the Stripe setup for cash, and when you have to choose.</p></li>
     </ul>
   </div>
@@ -363,7 +210,7 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
       <div class="timer" data-clock="boxes" role="timer" aria-label="Time left at $150">
         <div><b>--</b><span>days</span></div><div><b>--</b><span>hours</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>sec</span></div>
       </div>
-      <a class="btn" href="https://starlink.com?referral=RC-586189-74623-26" data-where="final">Get my $150 credit</a>
+      <a class="btn" href="https://starlink.com?referral=RC-586189-74623-26" rel="sponsored" data-where="final">Get my $150 credit</a>
     </div>
   </div>
 </section>
@@ -376,56 +223,7 @@ footer .wrap{padding-block:28px 44px;display:grid;gap:6px}
   </div>
 </footer>
 
-<script>
-(function(){
-  var END = Date.parse('2026-12-26T23:59:59-05:00');
-  var shorts=document.querySelectorAll('[data-clock="short"]'), boxes=document.querySelectorAll('[data-clock="boxes"]');
-  function pad(n){return (n<10?'0':'')+n;}
-  function tick(){
-    var ms=END-Date.now();
-    if(ms<=0){document.documentElement.classList.add('expired');return;}
-    var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
-    var t=[pad(d),pad(h),pad(m),pad(x)];
-    shorts.forEach(function(el){el.textContent=t[0]+'d '+t[1]+'h '+t[2]+'m '+t[3]+'s';});
-    boxes.forEach(function(el){var b=el.querySelectorAll('b');for(var i=0;i<4;i++)b[i].textContent=t[i];});
-    setTimeout(tick,1000-(Date.now()%1000));
-  }
-  tick();
-})();
-(function(){
-  var hero=document.querySelector('.hero'), pic=hero.querySelector('.pic'), img=pic.querySelector('img'), svg=hero.querySelector('.sats'), train=svg.querySelector('.train');
-  var IW=2000, IH=1143, DX=1292, DY=135, N=8;
-  function fit(){
-    var hr=hero.getBoundingClientRect(), pr=pic.getBoundingClientRect(), sr=svg.getBoundingClientRect();
-    var W=pr.width, H=pr.height; if(!W||!H) return;
-    svg.setAttribute('viewBox','0 0 '+sr.width+' '+sr.height);
-    var p=getComputedStyle(img).objectPosition.split(' '), px=parseFloat(p[0])/100, py=parseFloat(p[1])/100;
-    var s=Math.max(W/IW,H/IH), ox=(W-IW*s)*px, oy=(H-IH*s)*py;
-    var ex=pr.left-sr.left+ox+DX*s-10, ey=pr.top-sr.top+oy+DY*s+6;
-    var narrow=pr.width>=sr.width-1, sx, sy;
-    if(!narrow){ sx=pr.left-sr.left+W*0.06; sy=Math.min(pr.top-sr.top+H*0.86, ey+(ex-sx)*1.1); }
-    else { sx=W*0.06; sy=H*0.8; }
-    var dx=ex-sx, dy=ey-sy, len=Math.hypot(dx,dy)||1, ux=dx/len, uy=dy/len;
-    var k=Math.min(1.25,Math.max(.7,sr.width/1500)), sp=30*k, rc=2*k, rg=5.5*k, L=sp*(N-1);
-    var h=''; for(var i=0;i<N;i++){var x=(i*sp*ux).toFixed(1), y=(i*sp*uy).toFixed(1); h+='<circle cx="'+x+'" cy="'+y+'" r="'+rg.toFixed(1)+'" fill="#fff" opacity=".14"/><circle cx="'+x+'" cy="'+y+'" r="'+rc.toFixed(1)+'" fill="#fff"/>';}
-    train.innerHTML=h;
-    var st=train.style;
-    st.setProperty('--sx',(sx-L*ux).toFixed(1)+'px'); st.setProperty('--sy',(sy-L*uy).toFixed(1)+'px');
-    st.setProperty('--ex',(ex-L*ux).toFixed(1)+'px'); st.setProperty('--ey',(ey-L*uy).toFixed(1)+'px');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches) train.setAttribute('transform','translate('+((sx+ex)/2-L*ux).toFixed(1)+' '+((sy+ey)/2-L*uy).toFixed(1)+')');
-  }
-  fit();
-  if('ResizeObserver' in window) new ResizeObserver(fit).observe(hero); else addEventListener('resize',fit);
-  img.addEventListener('load',fit);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
-})();
-(function(){
-  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
-  function set(o){menu.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.setAttribute('aria-label',o?'Close menu':'Open menu');if(o)menu.querySelector('a').focus();}
-  btn.addEventListener('click',function(){set(!menu.classList.contains('open'));});
-  menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus();}});
-})();
-</script>
+<script src="/js/softnav.js?v=1.3"></script>
+<script src="/js/site.js?v=20261223d"></script>
 </body>
 </html>
