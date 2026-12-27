@@ -1,19 +1,5 @@
-/* sat-refer.com: countdown, satellite train, phone menu, page changes. Safe to init on every page swap. */
+/* sat-refer.com: satellite train, phone menu, page changes. Safe to init on every page swap. */
 (function(){
-  var END = Date.parse('2026-12-26T23:59:59-05:00');
-  var root = document.documentElement;
-  function pad(n){return (n<10?'0':'')+n;}
-  function paint(){
-    var ms=END-Date.now();
-    if(ms<=0){root.classList.add('expired');return false;}
-    var s=Math.floor(ms/1000);
-    var t=[pad(Math.floor(s/86400)),pad(Math.floor(s%86400/3600)),pad(Math.floor(s%3600/60)),pad(s%60)];
-    document.querySelectorAll('[data-clock="short"]').forEach(function(el){el.textContent=t[0]+'d '+t[1]+'h '+t[2]+'m '+t[3]+'s';});
-    document.querySelectorAll('[data-clock="boxes"]').forEach(function(el){var b=el.querySelectorAll('b');for(var i=0;i<4;i++)b[i].textContent=t[i];});
-    return true;
-  }
-  (function tick(){ if(paint()) setTimeout(tick,1000-(Date.now()%1000)); })();
-
   var ro=null, fitNow=null;
   function sats(){
     if(ro){ro.disconnect();ro=null;} fitNow=null;
@@ -60,8 +46,8 @@
 
   sats();
   if(window.bhdSoftNav) bhdSoftNav({
-    regions:['.deadline','header.top','main','body > footer'],
-    init:function(){paint();sats();},
+    regions:['header.top','main','body > footer'],
+    init:sats,
     rerunScripts:false,
     waitImages:'.hero .pic img'
   });

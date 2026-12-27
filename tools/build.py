@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds public/<slug>.html from src/articles/<slug>.html, plus sitemap.xml and the homepage article cards.
-Header, deadline bar and footer are copied from public/index.html, so they are identical on every page.
+Header and footer are copied from public/index.html, so they are identical on every page.
 Run: python3 tools/build.py   (then look at the pages, commit, push)"""
 import re, json, html, pathlib
 R=pathlib.Path(__file__).resolve().parent.parent; P=R/'public'
@@ -24,6 +24,8 @@ SRC='''<h2>Sources</h2>
   <li><a href="https://starlink.com/support/article/63280071-bee3-31b6-28ab-1588d7354bee" target="_blank" rel="noopener">Starlink help: how service credits are applied</a></li>
   <li><a href="https://starlink.com/support/article/dff12f66-96f6-d761-a94a-bbdcbc12caac" target="_blank" rel="noopener">Starlink help: how to see a promotion on your invoice</a></li>
 </ul>'''
+BILLING='''  <li><a href="https://starlink.com/support/article/d554aff7-db53-3bf0-0a15-cdfc8b9791db" target="_blank" rel="noopener">Starlink help: Billing - Credits</a></li>
+</ul>'''  # added when an article's header has 'billing: yes'
 import datetime
 def nice(d): x=datetime.date.fromisoformat(d); return f'{x:%B} {x.day}, {x.year}'
 arts={}
@@ -80,7 +82,7 @@ for m in arts.values():
 <p class="by">By Michael Flynn, a Starlink customer. Checked against Starlink's own pages on <time datetime="{m['modified']}">{nice(m['modified'])}</time>.</p>
 {body.strip()}
 
-{SRC}
+{SRC.replace('</ul>',BILLING) if m.get('billing') else SRC}
 
 <div class="more"><span class="by">Read next</span><br><a href="/{rel['slug']}">{e(rel['h1'],False)}</a></div>
 </div></div>
