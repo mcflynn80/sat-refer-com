@@ -26,6 +26,10 @@ SRC='''<h2>Sources</h2>
 </ul>'''
 BILLING='''  <li><a href="https://starlink.com/support/article/d554aff7-db53-3bf0-0a15-cdfc8b9791db" target="_blank" rel="noopener">Starlink help: Billing - Credits</a></li>
 </ul>'''  # added when an article's header has 'billing: yes'
+def extra(m,src):  # optional header line 'sources: Title | url || Title | url' adds more source links
+    if not m.get('sources'): return src
+    li=''.join(f'  <li><a href="{u.strip()}" target="_blank" rel="noopener">{t.strip()}</a></li>\n' for t,u in (x.split(' | ') for x in m['sources'].split(' || ')))
+    return src.replace('</ul>',li+'</ul>')
 import datetime
 def nice(d): x=datetime.date.fromisoformat(d); return f'{x:%B} {x.day}, {x.year}'
 arts={}
@@ -82,7 +86,7 @@ for m in arts.values():
 <p class="by">By Michael Flynn, a Starlink customer. Checked against Starlink's own pages on <time datetime="{m['modified']}">{nice(m['modified'])}</time>.</p>
 {body.strip()}
 
-{SRC.replace('</ul>',BILLING) if m.get('billing') else SRC}
+{extra(m,SRC.replace('</ul>',BILLING) if m.get('billing') else SRC)}
 
 <div class="more"><span class="by">Read next</span><br><a href="/{rel['slug']}">{e(rel['h1'],False)}</a></div>
 </div></div>
